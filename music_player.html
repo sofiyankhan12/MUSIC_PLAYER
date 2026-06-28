@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="player-wrap">
+      <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+        Music player with playlist and playback controls
+      </h2>
+
+      <div class="now-playing">
+        <div class="album-art" id="albumArt" style="background: var(--surface-1);">
+          <span class="artwork-emoji" id="artEmoji">🎵</span>
+        </div>
+
+        <div class="song-info">
+          <div class="song-title" id="songTitle">Select a track</div>
+          <div class="song-artist" id="songArtist">—</div>
+          <div class="song-album" id="songAlbum"></div>
+        </div>
+
+        <div class="progress-section">
+          <div class="time-row">
+            <span id="curTime">0:00</span>
+            <span id="durTime">0:00</span>
+          </div>
+          <div class="progress-bar-wrap" id="progressBar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            <div class="progress-thumb" id="progressThumb" style="left:0%"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl-btn shuffle-btn" id="shuffleBtn" aria-label="Shuffle" title="Shuffle">
+            <i class="ti ti-arrows-shuffle" style="font-size:20px" aria-hidden="true"></i>
+          </button>
+          <button class="ctrl-btn" id="prevBtn" aria-label="Previous track">
+            <i class="ti ti-player-skip-back" style="font-size:22px" aria-hidden="true"></i>
+          </button>
+          <button class="play-btn" id="playBtn" aria-label="Play">
+            <i class="ti ti-player-play" style="font-size:22px" aria-hidden="true" id="playIcon"></i>
+          </button>
+          <button class="ctrl-btn" id="nextBtn" aria-label="Next track">
+            <i class="ti ti-player-skip-forward" style="font-size:22px" aria-hidden="true"></i>
+          </button>
+          <button class="ctrl-btn repeat-btn" id="repeatBtn" aria-label="Repeat" title="Repeat">
+            <i class="ti ti-repeat" style="font-size:20px" aria-hidden="true" id="repeatIcon"></i>
+          </button>
+        </div>
+
+        <div class="vol-row">
+          <i class="ti ti-volume" aria-hidden="true" id="volIcon"></i>
+          <input type="range" min="0" max="100" value="80" id="volSlider" aria-label="Volume" step="1" />
+          <span style="font-size:12px;color:var(--text-muted);min-width:28px;text-align:right" id="volLabel">80%</span>
+        </div>
+      </div>
+
+      <div class="playlist-card">
+        <div class="playlist-header">
+          <span>Playlist</span>
+          <small id="plCount">8 tracks</small>
+        </div>
+        <div id="trackList"></div>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
+
